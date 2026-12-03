@@ -1,92 +1,951 @@
-<!doctype html>
-<html lang="pt-BR">
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08295d">
-  <meta name="description" content="Área do Cliente — soluções simples para 2ª via de boleto, quitação de contratos e adiantamento de parcelas.">
-  <title>Área do Cliente</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VIPS Corretora de Câmbio S.A. | Solidez, Segurança e Cotações Competitivas</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root{--navy:#061936;--blue:#0756b8;--blue2:#1684ee;--soft:#f4f9ff;--ink:#12243f;--muted:#607089;--line:#dfe8f2;--white:#fff;--green:#25d366;--green-dark:#16a34a}
-    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--soft);color:var(--ink);font-family:Manrope,Arial,sans-serif}a{text-decoration:none;color:inherit}button,input,select{font:inherit}.container{width:min(1160px,calc(100% - 42px));margin:auto}
-    .header{position:absolute;z-index:10;top:0;left:0;width:100%;color:#fff}.header-inner{height:84px;display:flex;align-items:center;justify-content:space-between}.logo{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:-.07em}.logo-mark{display:grid;place-items:center;width:29px;height:29px;border:2px solid currentColor;transform:rotate(45deg)}.logo-mark:after{content:"";width:15px;height:2px;background:#8bc8ff;transform:rotate(-45deg)}.logo-text{font-size:18px}.logo-text small{display:block;margin-top:2px;font-size:7px;letter-spacing:.18em}.nav{display:flex;align-items:center;gap:27px;font-size:12px;font-weight:700}.nav a:not(.wa){opacity:.82}.nav a:not(.wa):hover{opacity:1}.menu{display:none;border:0;background:transparent;color:inherit;font-size:25px}.wa{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 17px;border-radius:8px;background:var(--green);color:#063c1b;font-size:12px;font-weight:800;box-shadow:0 7px 18px #25d3662b;transition:.2s}.wa:hover{background:#55e583;transform:translateY(-2px)}
-    .hero{position:relative;min-height:700px;display:flex;align-items:center;overflow:hidden;color:#fff;background:linear-gradient(125deg,#061936,#08295d 55%,#0969d5)}.hero:after{content:"";position:absolute;inset:0;opacity:.12;background-image:linear-gradient(#fff2 1px,transparent 1px),linear-gradient(90deg,#fff2 1px,transparent 1px);background-size:80px 80px;mask-image:linear-gradient(90deg,#000,transparent 80%)}.orb{position:absolute;border-radius:50%;background:#49adff44;filter:blur(2px)}.orb.one{width:520px;height:520px;right:-170px;top:-200px}.orb.two{width:340px;height:340px;right:28%;bottom:-240px;background:#00aaff2b}.hero-grid{position:relative;z-index:1;display:grid;grid-template-columns:1.05fr .75fr;gap:12%;align-items:center;padding-top:68px}.eyebrow{display:flex;align-items:center;gap:10px;color:#8bc8ff;font-size:11px;font-weight:800;letter-spacing:.15em}.dot{width:8px;height:8px;border-radius:50%;background:#8bc8ff;box-shadow:0 0 0 6px #8bc8ff20}.hero h1{max-width:680px;margin:22px 0 18px;font-size:clamp(3.2rem,6.2vw,5.8rem);line-height:1.02;letter-spacing:-.08em}.hero h1 strong{display:block;color:#8bc8ff}.hero p{max-width:515px;color:#ffffffc4;font-size:15px;line-height:1.7}.hero-actions{display:flex;align-items:center;gap:22px;margin-top:30px}.hero-link{display:flex;align-items:center;gap:7px;border-bottom:1px solid #ffffff66;padding-bottom:5px;font-size:12px;font-weight:700}.trust{display:flex;align-items:center;gap:9px;margin-top:39px;color:#ffffffa8;font-size:10px}.trust b{display:block;color:#fff}.quick-card{padding:26px;border-radius:15px;background:#fffffff7;color:var(--ink);box-shadow:0 22px 60px #001b4d40}.quick-card>strong{display:block;color:var(--blue);font-size:10px;letter-spacing:.12em}.quick-card>p{margin:12px 0 19px;color:var(--muted);font-size:13px}.quick{display:flex;align-items:center;gap:12px;padding:15px 0;border-top:1px solid var(--line);font-size:12px}.quick:hover{color:var(--blue)}.quick-icon{display:grid;place-items:center;width:39px;height:39px;border-radius:9px;background:#eaf4ff;color:var(--blue)}.quick span:nth-child(2){flex:1}.quick b,.quick small{display:block}.quick small{margin-top:3px;color:#8391a1;font-size:10px}.quick .arrow{font-size:20px}.secure{display:flex;align-items:center;gap:6px;margin-top:17px;padding-top:15px;border-top:1px solid var(--line);color:#8493a4;font-size:9px}.hero-bottom{position:absolute;z-index:2;bottom:24px;left:0;right:0;color:#ffffff99;font-size:9px;font-weight:700;letter-spacing:.1em}.hero-bottom span{display:inline-flex;align-items:center;gap:12px}.hero-bottom span:first-child:after{content:"";display:inline-block;width:40px;height:1px;background:#ffffff66}
-    section{padding:100px 0}.section-label{margin-bottom:20px;color:var(--blue2);font-size:10px;font-weight:800;letter-spacing:.16em}.section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:42px}.section-head h2{margin:0;color:var(--navy);font-size:clamp(2.3rem,4.4vw,4rem);line-height:1.04;letter-spacing:-.08em}.section-head h2 em{color:var(--blue2);font-style:normal}.section-head p{max-width:330px;margin:0;color:var(--muted);font-size:13px;line-height:1.65}
-    .services{background:#fff}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.card{display:flex;flex-direction:column;padding:26px 24px 24px;border:1px solid var(--line);border-radius:11px;background:linear-gradient(#fff,#f8fcff);transition:.25s}.card:hover{transform:translateY(-5px);box-shadow:0 17px 40px #2267ab1f;border-color:#a9d4fb}.card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:27px}.number{color:#7db7ea;font-size:11px;font-weight:800}.icon{display:grid;place-items:center;width:42px;height:42px;border-radius:10px;color:var(--blue);background:#eaf4ff;font-size:20px}.card h3{margin:0 0 7px;color:var(--navy);font-size:21px;letter-spacing:-.05em}.sub{min-height:34px;margin:0 0 14px;color:var(--blue);font-size:11px;font-weight:800;line-height:1.45}.desc{min-height:98px;margin:0;color:var(--muted);font-size:12px;line-height:1.65}.card ul{display:grid;gap:10px;margin:23px 0 25px;padding:17px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);list-style:none}.card li{display:flex;gap:8px;color:#435c78;font-size:11px}.card li:before{content:"✓";color:var(--green-dark);font-weight:800}.card .wa{width:100%;margin-top:auto;padding:13px 8px;font-size:11px}
-    .about{color:#fff;background:linear-gradient(125deg,var(--navy),var(--blue))}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:15%}.about h2,.contact h2{margin:0 0 28px;color:#fff;font-size:clamp(2.4rem,4.6vw,4.1rem);line-height:1.04;letter-spacing:-.08em}.about h2 em,.contact h2 em{color:#8bc8ff;font-style:normal}.light{color:#8bc8ff}.about-copy{padding-top:35px}.about-copy p{color:#ffffffbd;font-size:13px;line-height:1.75}.points{display:grid;gap:19px;margin-top:29px;padding-top:25px;border-top:1px solid #ffffff33}.point{display:flex;gap:13px}.point-icon{color:#8bc8ff;font-size:20px}.point b,.point small{display:block}.point b{font-size:13px}.point small{margin-top:4px;color:#ffffff99;font-size:10px;line-height:1.5}
-    .reviews{background:var(--soft)}.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:17px}.review{padding:24px;border:1px solid var(--line);border-radius:10px;background:#fff}.stars{color:#f6ae32;letter-spacing:.12em}.status{display:block;margin-top:13px;color:var(--green-dark);font-size:9px;font-weight:800;letter-spacing:.07em;text-transform:uppercase}.review h3{margin:16px 0 10px;font-size:15px;line-height:1.4}.review p{min-height:94px;margin:0;color:var(--muted);font-size:11px;line-height:1.65}.person{display:flex;flex-direction:column;gap:3px;margin-top:19px;padding-top:16px;border-top:1px solid var(--line);font-size:11px}.person span,.person small{color:#8391a1;font-size:9px}.person small{margin-top:3px;color:var(--blue)}
-    .faq{background:#fff}.faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:14%}.faq-intro{max-width:290px;margin:20px 0 28px;color:var(--muted);font-size:13px;line-height:1.65}.faq-list{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line)}.question{display:flex;align-items:center;justify-content:space-between;gap:15px;width:100%;padding:21px 0;border:0;background:transparent;color:var(--navy);text-align:left;font-size:13px;font-weight:700;cursor:pointer}.answer{max-width:620px;margin:-3px 0 20px;color:var(--muted);font-size:12px;line-height:1.7}
-    .contact{color:#fff;background:var(--blue)}.contact-grid{display:grid;grid-template-columns:1fr .8fr;gap:15%}.contact-copy>p{max-width:400px;color:#ffffffbd;font-size:13px;line-height:1.7}.security{display:flex;gap:10px;margin-top:31px;color:#8bc8ff}.security b,.security small{display:block}.security b{font-size:12px}.security small{margin-top:3px;color:#ffffff99;font-size:10px}.form{padding:29px 30px;border-radius:11px;background:#fff;color:var(--navy)}.form label{display:block;margin-bottom:20px;color:#8392a4;font-size:9px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.form input,.form select{display:block;width:100%;margin-top:8px;padding:12px 0;border:0;border-bottom:1px solid #cbd8e5;outline:0;color:var(--navy);font-size:12px}.form input:focus,.form select:focus{border-color:var(--blue2)}.form .wa{width:100%;margin-top:8px;border:0;cursor:pointer}
-    .footer{color:#fff;background:#04142d}.footer-grid{display:grid;grid-template-columns:1.4fr .7fr .8fr;gap:10%;padding:55px 0 45px}.footer p{max-width:320px;color:#ffffff88;font-size:11px;line-height:1.65}.footer h4{margin:5px 0 17px;color:#8bc8ff;font-size:10px;letter-spacing:.12em;text-transform:uppercase}.footer a:not(.wa){display:block;margin:0 0 11px;color:#ffffffb0;font-size:11px}.footer-note{display:block;margin-top:13px;color:#ffffff66;font-size:9px}.copyright{display:flex;justify-content:space-between;padding:18px 0 24px;border-top:1px solid #ffffff22;color:#ffffff5c;font-size:9px}.floating{position:fixed;z-index:20;right:20px;bottom:18px;display:flex;align-items:center;gap:10px;padding:11px 16px 11px 13px;border-radius:40px;background:var(--green);color:#063c1b;box-shadow:0 10px 30px #0003;transition:.2s}.floating:hover{transform:translateY(-4px)}.floating b,.floating small{display:block}.floating b{font-size:11px}.floating small{font-size:9px}
-    @media(max-width:800px){.container{width:calc(100% - 38px)}.nav{position:absolute;top:68px;right:19px;left:19px;display:none;flex-direction:column;align-items:stretch;gap:0;padding:10px;border-radius:10px;background:#fff;color:var(--navy);box-shadow:0 17px 40px #001b4d3d}.nav.open{display:flex}.nav>a:not(.wa){padding:13px 14px;opacity:1}.nav .wa{margin-top:5px}.menu{display:block}.hero{min-height:570px;align-items:flex-start}.hero-grid{display:block;padding-top:24px}.hero h1{font-size:clamp(3rem,13.5vw,4.25rem)}.hero p{font-size:13px}.hero-actions{align-items:flex-start;flex-direction:column;gap:17px}.trust{margin-top:29px}.quick-card{margin-top:18px}.hero-bottom{font-size:8px}.section-head,.about-grid,.faq-grid,.contact-grid{display:block}.section-head>p{margin-top:18px}.cards,.review-grid{display:block}.card,.review{margin-bottom:15px}.desc,.review p{min-height:0}.about-copy{padding-top:43px}.faq-list{margin-top:49px}.form{margin-top:40px;padding:24px 20px}.footer-grid{display:block;padding:43px 0 34px}.footer-grid>div{margin-bottom:30px}.copyright{display:block;line-height:1.6}.copyright span:last-child{display:block;margin-top:8px}.floating{right:14px;bottom:14px}}
-  </style>
-</head>
-<body>
-  <header class="header"><div class="container header-inner"><a class="logo" href="#inicio" aria-label="Área do Cliente"><span class="logo-mark"></span><span class="logo-text">ÁREA DO<small>CLIENTE</small></span></a><nav class="nav" id="mainNav"><a href="#inicio">Início</a><a href="#servicos">Serviços</a><a href="#sobre">Como funciona</a><a href="#duvidas">Dúvidas</a><a class="wa" data-wa-message="Olá, quero falar com a equipe de atendimento.">Falar com a equipe →</a></nav><button class="menu" id="menuButton" aria-label="Abrir menu">☰</button></div></header>
-
-  <main>
-    <section class="hero" id="inicio"><span class="orb one"></span><span class="orb two"></span><div class="container hero-grid"><div><div class="eyebrow"><span class="dot"></span> ÁREA DO CLIENTE</div><h1>2ª VIA DE BOLETO - ANTECIPAÇÃO - QUITAÇÃO. <strong>Tudo de forma simples e segura.</strong></h1><p>Emissão de 2ª via de boleto, adiantamento de parcela e quitação de contrato com atendimento rápido e orientação personalizada.</p><div class="hero-actions"><a class="wa" data-wa-message="Olá, quero falar com a equipe sobre meu contrato.">Falar com a equipe →</a><a class="hero-link" href="#servicos">Ver soluções →</a></div><div class="trust">✓ <span>Atendimento personalizado<br><b>com segurança e transparência</b></span></div></div><div class="quick-card"><strong>COMO PODEMOS AJUDAR?</strong><p>Escolha uma opção para começar agora</p><a class="quick" href="#boleto"><span class="quick-icon">▣</span><span><b>Emitir 2ª via</b><small>Receba seu boleto atualizado</small></span><span class="arrow">→</span></a><a class="quick" href="#quitacao"><span class="quick-icon">▤</span><span><b>Quitar contrato</b><small>Consulte seu desconto</small></span><span class="arrow">→</span></a><a class="quick" href="#adiantar"><span class="quick-icon">✓</span><span><b>Adiantar parcela</b><small>Reduza os encargos</small></span><span class="arrow">→</span></a><div class="secure">▣ Seus dados são tratados com segurança</div></div></div><div class="container hero-bottom"><span>ATENDIMENTO ONLINE</span></div></section>
-
-    <section class="services" id="servicos"><div class="container"><div class="section-label">PRINCIPAIS SERVIÇOS</div><div class="section-head"><h2>Nossas soluções <em>financeiras.</em></h2><p>Orientação especializada e encaminhamento ágil para você resolver suas pendências com total comodidade.</p></div><div class="cards">
-      <article class="card" id="boleto"><div class="card-top"><span class="number">01</span><span class="icon">▣</span></div><h3>2ª via de boleto</h3><p class="sub">Emissão rápida e código de barras atualizado</p><p class="desc">Seu boleto venceu ou você não recebeu a fatura no prazo? Atualizamos a data de pagamento para que você possa pagar hoje mesmo em qualquer banco ou aplicativo sem complicação.</p><ul><li>Atualização de data de vencimento</li><li>Envio imediato do código de barras</li><li>Regularização de parcelas em atraso</li></ul><a class="wa" data-wa-message="Olá, quero emitir a 2ª via do meu boleto.">Emitir 2ª Via no WhatsApp →</a></article>
-      <article class="card" id="quitacao"><div class="card-top"><span class="number">02</span><span class="icon">▤</span></div><h3>Quitar contrato</h3><p class="sub">Liquidação total com abatimento nos juros</p><p class="desc">Deseja liquidar totalmente o seu financiamento e encerrar o contrato? Realizamos o cálculo de deságio com dedução proporcional dos juros futuros para quitação antecipada.</p><ul><li>Desconto proporcional nos juros futuros</li><li>Orientação clara sobre o saldo devedor</li><li>Liberação e baixa com rapidez</li></ul><a class="wa" data-wa-message="Olá, quero simular a quitação do meu contrato.">Simular Quitação no WhatsApp →</a></article>
-      <article class="card" id="adiantar"><div class="card-top"><span class="number">03</span><span class="icon">✓</span></div><h3>Adiantar parcela</h3><p class="sub">Antecipação com redução de encargos</p><p class="desc">Pague parcelas futuras — as últimas do carnê ou as próximas a vencer — e economize no valor total. Quanto mais parcelas você adianta, maior é o abatimento obtido.</p><ul><li>Redução dos juros das parcelas</li><li>Amortização de trás para frente</li><li>Alívio nas contas mensais</li></ul><a class="wa" data-wa-message="Olá, quero adiantar parcelas do meu contrato.">Adiantar Parcela no WhatsApp →</a></article>
-    </div></div></section>
-
-    <section class="about" id="sobre"><div class="container about-grid"><div><div class="section-label light">COMPROMISSO E CONFIANÇA</div><h2>Facilitamos a resolução das suas <em>pendências financeiras.</em></h2><a class="wa" data-wa-message="Olá, quero falar com um consultor sobre meu contrato.">Falar com um consultor agora →</a></div><div class="about-copy"><p>Aqui neste canal trabalhamos para facilitar a vida de clientes que precisam resolver pendências financeiras de forma rápida, segura e sem complicações.</p><p>Somos especializados em serviços de quitação de contratos, emissão de 2ª via de boletos atualizados, regularização de parcelas em atraso e antecipação de parcelas, oferecendo atendimento personalizado e soluções práticas para quem deseja organizar sua vida financeira com tranquilidade.</p><div class="points"><div class="point"><span class="point-icon">◷</span><span><b>Agilidade no processamento</b><small>Envio dos boletos com nova data para você pagar no mesmo dia.</small></span></div><div class="point"><span class="point-icon">◉</span><span><b>Orientação personalizada</b><small>Equipe pronta para esclarecer valores, descontos e procedimentos.</small></span></div></div></div></div></section>
-
-    <section class="reviews"><div class="container"><div class="section-label">AVALIAÇÕES REAIS DE CLIENTES</div><div class="section-head"><h2>Quem utilizou, <em>aprovou.</em></h2><p>Veja a experiência de quem já emitiu 2ª via, antecipou parcelas ou quitou contratos conosco.</p></div><div class="review-grid"><article class="review"><div class="stars">★★★★★</div><span class="status">✓ Atendimento concluído</span><h3>“Economia comprovada e baixa rápida”</h3><p>Consegui quitar meu contrato com um desconto excelente nos juros futuros. O atendimento pelo WhatsApp foi direto, me explicaram cada cálculo e no mesmo dia recebi o boleto oficial.</p><div class="person"><b>Marcos Vinicius Santos</b><span>Belo Horizonte - MG</span><small>Quitação de Financiamento · Outubro de 2026</small></div></article><article class="review"><div class="stars">★★★★★</div><span class="status">✓ Atendimento concluído</span><h3>“Menos de 5 minutos para receber o boleto”</h3><p>Em menos de 5 minutos a equipe me atendeu pelo WhatsApp, gerou a 2ª via com nova data e código de barras atualizado. Paguei pelo app do meu banco na hora.</p><div class="person"><b>Juliana Alcantara Moreira</b><span>Contagem - MG</span><small>2ª Via de Boleto · Setembro de 2026</small></div></article><article class="review"><div class="stars">★★★★★</div><span class="status">✓ Atendimento concluído</span><h3>“Redução real no valor das parcelas”</h3><p>Decidi adiantar as últimas parcelas do meu carnê. O desconto proporcional nos juros valeu muito a pena. Equipe muito transparente e prestativa.</p><div class="person"><b>Roberto Carlos Ferreira</b><span>São Paulo - SP</span><small>Adiantamento de 5 Parcelas · Outubro de 2026</small></div></article></div></div></section>
-
-    <section class="faq" id="duvidas"><div class="container faq-grid"><div><div class="section-label">TIRE SUAS DÚVIDAS</div><h2>Perguntas <em>frequentes.</em></h2><p class="faq-intro">Respostas claras para você entender o funcionamento da emissão de 2ª via, antecipação e quitação.</p><a class="wa" data-wa-message="Olá, tenho uma dúvida sobre meu contrato.">Tirar dúvida pelo WhatsApp →</a></div><div class="faq-list"><div class="faq-item"><button class="question">Como solicitar a 2ª via atualizada do meu boleto?<span>+</span></button><p class="answer" hidden>Clique em qualquer botão de WhatsApp e envie seus dados básicos. Nossa equipe localiza o contrato, confere as informações e encaminha o boleto atualizado com nova data e código de barras.</p></div><div class="faq-item"><button class="question">Como funciona o cálculo de desconto para quitação do contrato?<span>+</span></button><p class="answer" hidden>Calculamos o saldo para liquidação considerando a dedução proporcional dos juros que ainda seriam cobrados nas parcelas futuras. Você recebe a orientação clara antes de decidir.</p></div><div class="faq-item"><button class="question">Posso adiantar quantas parcelas eu quiser?<span>+</span></button><p class="answer" hidden>A equipe verifica as opções disponíveis no seu contrato e informa o abatimento para as parcelas escolhidas, sempre com transparência sobre o valor final.</p></div><div class="faq-item"><button class="question">Qual é o prazo para a compensação bancária do pagamento?<span>+</span></button><p class="answer" hidden>O prazo depende do banco e do horário do pagamento. Nossa equipe também orienta sobre os próximos passos e a baixa do contrato.</p></div><div class="faq-item"><button class="question">Quais dados preciso informar para localizar meu contrato?<span>+</span></button><p class="answer" hidden>Normalmente pedimos nome completo e os dados necessários para confirmar o contrato com segurança. Nunca compartilhe senhas ou códigos de acesso.</p></div></div></div></section>
-
-    <section class="contact"><div class="container contact-grid"><div class="contact-copy"><div class="section-label light">FALE COM A NOSSA EQUIPE</div><h2>Vamos resolver isso <em>juntos?</em></h2><p>Envie seus dados e diga como podemos ajudar. A equipe continua o atendimento diretamente pelo WhatsApp.</p><div class="security">▣ <span><b>Atendimento seguro</b><small>Nunca solicitamos senhas ou códigos de acesso.</small></span></div></div><form class="form" id="contactForm"><label>Seu nome<input name="name" required placeholder="Digite seu nome completo"></label><label>Preciso de ajuda com<select name="subject" required><option value="">Selecione uma opção</option><option>2ª via de boleto</option><option>quitação de contrato</option><option>adiantamento de parcela</option><option>regularização de parcela</option></select></label><button class="wa" type="submit">Continuar no WhatsApp →</button></form></div></section>
-  </main>
-
-  <footer class="footer"><div class="container footer-grid"><div><a class="logo" href="#inicio"><span class="logo-mark"></span><span class="logo-text">ÁREA DO<small>CLIENTE</small></span></a><p>Canal de orientação para clientes que buscam soluções simples para 2ª via de boleto, adiantamento de parcelas e quitação de contratos com rapidez e segurança.</p></div><div><h4>Serviços rápidos</h4><a href="#boleto">2ª via de boleto</a><a href="#quitacao">Quitar contrato</a><a href="#adiantar">Adiantar parcela</a></div><div><h4>Atendimento</h4><a class="wa" data-wa-message="Olá, preciso falar com a equipe de atendimento.">Pedir pelo WhatsApp →</a><span class="footer-note">Segunda a sexta · Atendimento online</span></div></div><div class="container copyright"><span>© 2026 Área do Cliente. Todos os direitos reservados.</span><span>Termos de uso · Política de privacidade</span></div></footer>
-  <a class="floating" data-wa-message="Olá, preciso de ajuda com meu contrato." aria-label="Pedir atendimento pelo WhatsApp"><span style="font-size:22px">◉</span><span><b>Fale conosco</b><small>WhatsApp</small></span></a>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <script>
-    /* ALTERE SOMENTE ESTA LINHA PARA TROCAR O WHATSAPP DE TODOS OS BOTÕES. */
-    const WHATSAPP_NUMBER = "5511977974648";
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              900: '#061325',
+              800: '#0B1E36',
+              700: '#0F2C50',
+              600: '#153C6C',
+              accent: '#C5A059', // Dourado corporativo
+              accentHover: '#B08C45',
+              emerald: '#00A86B'
+            }
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'sans-serif']
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    .glass-card {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+    }
+    .hero-gradient {
+      background: radial-gradient(circle at 80% 20%, rgba(197, 160, 89, 0.15) 0%, transparent 40%),
+                  radial-gradient(circle at 10% 80%, rgba(21, 60, 108, 0.4) 0%, transparent 50%),
+                  linear-gradient(135deg, #061325 0%, #0B1E36 100%);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased text-slate-800 bg-slate-50 selection:bg-brand-accent selection:text-white">
 
-    function whatsappLink(message) {
-      return "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(message);
+  <!-- Top Announcement Bar -->
+  <div class="bg-brand-900 border-b border-slate-800 text-xs text-slate-300 py-2 px-4">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-2">
+      <div class="flex items-center gap-2 text-center md:text-left">
+        <span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+          REGULADO
+        </span>
+        <span>Instituição autorizada pelo Banco Central do Brasil | CNPJ: 17.772.370/0001-40</span>
+      </div>
+      <div class="flex items-center gap-6">
+        <span class="hidden sm:inline-flex items-center gap-1.5 text-slate-400">
+          <i data-lucide="clock" class="w-3.5 h-3.5 text-brand-accent"></i> Seg - Sex: 09h às 18h
+        </span>
+        <a href="#contato" class="text-brand-accent hover:underline flex items-center gap-1 font-medium">
+          <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Mesa de Operações
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-800 to-brand-900 flex items-center justify-center text-white shadow-md shadow-brand-900/20 border border-brand-accent/40 group-hover:scale-105 transition-transform">
+          <span class="font-display font-extrabold text-xl tracking-tight text-brand-accent">V</span>
+        </div>
+        <div class="flex flex-col">
+          <div class="flex items-baseline gap-1">
+            <span class="font-display font-extrabold text-xl tracking-tight text-brand-900">VIPS</span>
+            <span class="text-xs font-semibold text-brand-accent uppercase tracking-widest">CÂMBIO</span>
+          </div>
+          <span class="text-[10px] text-slate-400 font-medium tracking-tight -mt-0.5">CORRETORA DE CÂMBIO S.A.</span>
+        </div>
+      </a>
+
+      <!-- Desktop Nav -->
+      <nav class="hidden lg:flex items-center gap-8 text-sm font-medium text-slate-600">
+        <a href="#inicio" class="hover:text-brand-600 transition-colors">Início</a>
+        <a href="#quem-somos" class="hover:text-brand-600 transition-colors">Quem Somos</a>
+        <a href="#servicos" class="hover:text-brand-600 transition-colors">Serviços</a>
+        <a href="#simulador" class="hover:text-brand-600 transition-colors">Simulador</a>
+        <a href="#diferenciais" class="hover:text-brand-600 transition-colors">Diferenciais</a>
+        <button onclick="toggleModal('privacidade-modal')" class="hover:text-brand-600 transition-colors">Privacidade</button>
+      </nav>
+
+      <!-- Action Button & Mobile Toggle -->
+      <div class="flex items-center gap-3">
+        <a href="#contato" class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-brand-accent to-brand-accentHover text-slate-900 font-semibold text-sm px-5 py-2.5 rounded-lg shadow-sm hover:shadow-md transition-all">
+          <span>Fale com Especialista</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+        <button id="mobileMenuBtn" class="lg:hidden p-2 text-slate-700 hover:text-brand-900 focus:outline-none rounded-lg" aria-label="Abrir menu">
+          <i data-lucide="menu" class="w-6 h-6"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu" class="hidden lg:hidden border-t border-slate-100 bg-white px-4 pt-3 pb-6 space-y-3">
+      <a href="#inicio" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Início</a>
+      <a href="#quem-somos" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Quem Somos</a>
+      <a href="#servicos" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Serviços</a>
+      <a href="#simulador" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Simulador de Moedas</a>
+      <a href="#diferenciais" class="block px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Diferenciais</a>
+      <button onclick="toggleModal('privacidade-modal')" class="w-full text-left px-3 py-2 text-base font-medium text-slate-700 hover:bg-slate-50 rounded-lg">Políticas & Privacidade</button>
+      <a href="#contato" class="block w-full text-center bg-brand-900 text-white font-semibold py-2.5 rounded-lg mt-2">Atendimento Imediato</a>
+    </div>
+  </header>
+
+  <!-- Hero Section with Simulator -->
+  <section id="inicio" class="hero-gradient relative overflow-hidden text-white pt-12 pb-24 lg:pt-20 lg:pb-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <!-- Left Content -->
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-xs text-brand-accent font-semibold tracking-wide">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            MERCADO CAMBIAL DESDE 2013 • MAIS DE 13 ANOS
+          </div>
+          <h1 class="font-display text-3xl sm:text-5xl lg:text-5xl font-extrabold tracking-tight leading-tight">
+            Soluções cambiais inteligentes com máxima <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-accent to-yellow-200">segurança e agilidade.</span>
+          </h1>
+          <p class="text-slate-300 text-base sm:text-lg max-w-2xl font-light leading-relaxed">
+            Atendimento exclusivo para operações de Câmbio Comercial, Importação, Exportação, Remessas Internacionais e Câmbio Turismo. Governança completa e taxas competitivas para pessoas físicas e empresas.
+          </p>
+
+          <div class="pt-2 flex flex-wrap items-center gap-4 text-xs text-slate-300">
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent"></i>
+              <span>Regulação Bacen</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent"></i>
+              <span>Atendimento em Alameda Santos</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i data-lucide="check-circle-2" class="w-4 h-4 text-brand-accent"></i>
+              <span>Liquidação Rápida & Segura</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Content: Live Converter Widget -->
+        <div id="simulador" class="lg:col-span-5">
+          <div class="glass-card text-slate-800 rounded-2xl p-6 sm:p-8 shadow-2xl border border-white/20">
+            <div class="flex justify-between items-center mb-6">
+              <div>
+                <h3 class="font-display font-bold text-lg text-brand-900">Simulador de Operações</h3>
+                <p class="text-xs text-slate-500">Estimativa com taxas comerciais e turismo</p>
+              </div>
+              <span class="px-2.5 py-1 rounded bg-emerald-50 text-emerald-700 text-xs font-semibold flex items-center gap-1">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Cotação Comercial
+              </span>
+            </div>
+
+            <!-- Currency Selection Form -->
+            <div class="space-y-4">
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Tipo de Operação</label>
+                <div class="grid grid-cols-2 gap-2">
+                  <button type="button" id="btnComprar" onclick="setOpType('comprar')" class="py-2 text-xs font-semibold rounded-lg bg-brand-900 text-white transition-all shadow-sm">
+                    Comprar Moeda
+                  </button>
+                  <button type="button" id="btnRemessa" onclick="setOpType('remessa')" class="py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all">
+                    Remessa Exterior
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Moeda Estrangeira</label>
+                <div class="grid grid-cols-3 gap-2">
+                  <button type="button" onclick="setCurrency('USD', 5.65)" class="curr-btn active-curr p-2.5 text-center border-2 border-brand-900 rounded-xl bg-brand-900/5 font-semibold text-sm text-brand-900 transition-all flex flex-col items-center">
+                    <span class="text-base">🇺🇸 USD</span>
+                    <span class="text-[10px] text-slate-500 font-normal">Dólar Comercial</span>
+                  </button>
+                  <button type="button" onclick="setCurrency('EUR', 6.12)" class="curr-btn p-2.5 text-center border border-slate-200 rounded-xl bg-white font-semibold text-sm text-slate-700 hover:border-brand-900/40 transition-all flex flex-col items-center">
+                    <span class="text-base">🇪🇺 EUR</span>
+                    <span class="text-[10px] text-slate-500 font-normal">Euro</span>
+                  </button>
+                  <button type="button" onclick="setCurrency('GBP', 7.15)" class="curr-btn p-2.5 text-center border border-slate-200 rounded-xl bg-white font-semibold text-sm text-slate-700 hover:border-brand-900/40 transition-all flex flex-col items-center">
+                    <span class="text-base">🇬🇧 GBP</span>
+                    <span class="text-[10px] text-slate-500 font-normal">Libra</span>
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-600 mb-1">Valor desejado no exterior</label>
+                <div class="relative">
+                  <span id="currSymbol" class="absolute left-3 top-3 text-sm font-bold text-slate-500">$</span>
+                  <input type="number" id="inputForeignAmount" value="2500" min="50" step="50" class="w-full pl-8 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-lg text-slate-900 font-semibold focus:outline-none focus:ring-2 focus:ring-brand-900 focus:bg-white text-base">
+                </div>
+              </div>
+
+              <!-- Calculation Result Card -->
+              <div class="p-4 bg-slate-100/90 rounded-xl border border-slate-200/80 space-y-2 text-xs">
+                <div class="flex justify-between text-slate-600">
+                  <span>Cotação Base:</span>
+                  <span id="displayRate" class="font-semibold text-slate-800">R$ 5,6500</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>IOF Estimado (1,10%):</span>
+                  <span id="displayIOF" class="font-semibold text-slate-800">R$ 155,37</span>
+                </div>
+                <div class="flex justify-between text-slate-600">
+                  <span>VET (Valor Efetivo Total):</span>
+                  <span id="displayVET" class="font-semibold text-slate-800">R$ 5,7121</span>
+                </div>
+                <div class="pt-2 border-t border-slate-200 flex justify-between items-baseline">
+                  <span class="font-bold text-slate-800 text-sm">Total Estimado em BRL:</span>
+                  <span id="displayTotalBRL" class="font-bold text-base text-brand-900">R$ 14.280,37</span>
+                </div>
+              </div>
+
+              <a href="#contato" class="block w-full text-center bg-brand-900 hover:bg-brand-800 text-white font-semibold py-3 rounded-xl transition-all shadow-md text-sm">
+                Travar Taxa com Nossos Operadores
+              </a>
+              <p class="text-[10px] text-center text-slate-400">
+                *Simulação ilustrativa sujeita a variações de mercado e conferência cadastral.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Highlight Numbers / Stats -->
+  <section class="relative -mt-10 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-2xl shadow-xl border border-slate-100 p-6 md:p-8 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+      <div class="border-r border-slate-100 last:border-none">
+        <p class="text-3xl lg:text-4xl font-extrabold text-brand-900 font-display">+13 Anos</p>
+        <p class="text-xs text-slate-500 font-medium mt-1">Fundada em 19/03/2013</p>
+      </div>
+      <div class="border-r border-slate-100 last:border-none">
+        <p class="text-3xl lg:text-4xl font-extrabold text-brand-accent font-display">100%</p>
+        <p class="text-xs text-slate-500 font-medium mt-1">Regularidade & Conformidade</p>
+      </div>
+      <div class="border-r border-slate-100 last:border-none">
+        <p class="text-3xl lg:text-4xl font-extrabold text-brand-900 font-display">Bacen</p>
+        <p class="text-xs text-slate-500 font-medium mt-1">Instituição Credenciada</p>
+      </div>
+      <div>
+        <p class="text-3xl lg:text-4xl font-extrabold text-emerald-600 font-display">Ativa</p>
+        <p class="text-xs text-slate-500 font-medium mt-1">Situação Cadastral Regular</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quem Somos Section -->
+  <section id="quem-somos" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        
+        <div class="lg:col-span-6 space-y-6">
+          <div class="inline-flex items-center gap-2 text-xs font-bold text-brand-accent tracking-widest uppercase">
+            Sobre a Instituição
+          </div>
+          <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900">
+            Tradição, governança sólida e inteligência cambial na Avenida Paulista.
+          </h2>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Fundada em <strong>19 de março de 2013</strong>, a <strong>VIPS CORRETORA DE CÂMBIO S.A.</strong> construiu uma trajetória sólida no mercado financeiro brasileiro. Com mais de 13 anos de atuação ininterrupta, combinamos experiência prática, tecnologia ágil e um rigoroso compliance com as diretrizes do Banco Central do Brasil.
+          </p>
+          <p class="text-slate-600 leading-relaxed text-sm sm:text-base">
+            Com sede estratégica na renomada Alameda Santos, em São Paulo, atendemos pessoas jurídicas do setor de comércio exterior, multinacionais e pessoas físicas que exigem cotações justas, liquidação ágil e assessoria personalizada em suas remessas e operações cambiais.
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="p-2 bg-brand-900/5 text-brand-900 rounded-lg">
+                <i data-lucide="award" class="w-5 h-5 text-brand-accent"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-800">Experiência Comprovada</h4>
+                <p class="text-xs text-slate-500">Mais de 13 anos de atuação sólida no mercado cambial.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3 p-3.5 rounded-xl bg-white border border-slate-200">
+              <div class="p-2 bg-brand-900/5 text-brand-900 rounded-lg">
+                <i data-lucide="scale" class="w-5 h-5 text-brand-accent"></i>
+              </div>
+              <div>
+                <h4 class="font-bold text-sm text-slate-800">Segurança Regulatória</h4>
+                <p class="text-xs text-slate-500">Autorização expressa e fiscalização contínua Bacen.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-6">
+          <div class="relative">
+            <!-- Decorative Accent Box -->
+            <div class="absolute -top-4 -left-4 w-72 h-72 bg-brand-accent/20 rounded-3xl filter blur-2xl"></div>
+            
+            <div class="relative bg-brand-900 text-white rounded-3xl p-8 sm:p-10 shadow-xl overflow-hidden border border-slate-700">
+              <div class="flex items-center justify-between border-b border-slate-700 pb-6 mb-6">
+                <div>
+                  <h3 class="font-display text-xl font-bold text-white">Cartão de Identificação Corporativa</h3>
+                  <p class="text-xs text-slate-400">Dados oficiais e registro cadastral</p>
+                </div>
+                <i data-lucide="building-2" class="w-8 h-8 text-brand-accent"></i>
+              </div>
+
+              <div class="space-y-4 text-xs sm:text-sm">
+                <div>
+                  <span class="text-slate-400 block text-xs">Razão Social:</span>
+                  <span class="font-semibold text-white">VIPS CORRETORA DE CAMBIO S.A.</span>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <span class="text-slate-400 block text-xs">CNPJ:</span>
+                    <span class="font-mono font-medium text-emerald-400">17.772.370/0001-40</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-xs">Situação Cadastral:</span>
+                    <span class="inline-flex items-center gap-1 font-semibold text-emerald-400">
+                      <span class="w-2 h-2 rounded-full bg-emerald-400"></span> ATIVA
+                    </span>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4">
+                  <div>
+                    <span class="text-slate-400 block text-xs">Data de Abertura:</span>
+                    <span class="text-white">19/03/2013</span>
+                  </div>
+                  <div>
+                    <span class="text-slate-400 block text-xs">Atividade Principal:</span>
+                    <span class="text-white">Corretoras de Câmbio</span>
+                  </div>
+                </div>
+                <div class="pt-2 border-t border-slate-800">
+                  <span class="text-slate-400 block text-xs">Sede Institucional:</span>
+                  <span class="text-slate-200">Alameda Santos, 880 - Cerqueira César, São Paulo - SP, CEP: 01418-002</span>
+                </div>
+              </div>
+
+              <div class="mt-8 pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                <span>Governança e PLD/CFT</span>
+                <span class="text-brand-accent font-semibold flex items-center gap-1">
+                  Certificação Bacen <i data-lucide="check" class="w-3.5 h-3.5"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Serviços Section -->
+  <section id="servicos" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-brand-accent uppercase tracking-widest">Nossas Especialidades</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-900 mt-2">
+          Soluções financeiras estruturadas para todas as suas demandas internacionais
+        </h2>
+        <p class="text-slate-600 mt-4 text-sm sm:text-base">
+          Oferecemos canais diretos para pessoas físicas e empresas com taxas competitivas e suporte documental de ponta a ponta.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        
+        <!-- Card 1: Câmbio Comercial -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="briefcase" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Câmbio Comercial (PJ)</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Fechamentos ágeis para operações de Importação e Exportação de mercadorias e contratação de serviços internacionais.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Registro de Operações Financeiras (ROF)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Análise documental completa e ágil</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Liquidação direta no sistema interbancário</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Consultar mesa corporativa <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Card 2: Remessas Internacionais -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="send" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Remessas Internacionais</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Envio e recebimento de recursos para o exterior com rapidez, segurança jurídica e menores custos operacionais.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Manutenção de residentes e familiares</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Pagamento de cursos e universidades</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Aquisição de patrimônio imobiliário</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Simular remessa agora <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Card 3: Câmbio Turismo -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="plane-takeoff" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Câmbio Turismo</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Compra e venda das principais moedas estrangeiras em espécie com procedência comprovada e total confidencialidade.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Dólar americano, Euro, Libra e outras</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Cédulas novas e autenticadas</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Retirada segura ou delivery corporativo</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Cotar moeda em espécie <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Card 4: Hedge Cambial e Consultoria -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="trending-up" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Hedge Cambial & Proteção</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Estratégias estruturadas para proteger o fluxo de caixa de empresas contra oscilações e volatilidade das moedas.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Travamento prévio de cotação</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Gestão de risco para tesourarias</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Previsibilidade orçamentária</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Conhecer soluções de hedge <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Card 5: Pagamentos Internacionais -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="credit-card" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Pagamento de Serviços Globais</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Solução ágil para pagamentos de softwares, licenças em nuvem, royalties e honorários para profissionais no exterior.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Emissão rápida de contratos de câmbio</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Otimização fiscal e de tributos</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Relatórios detalhados para contabilidade</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Cadastrar sua empresa <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <!-- Card 6: Investimentos Internacionais -->
+        <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-7 hover:shadow-lg hover:border-brand-accent/50 transition-all group flex flex-col justify-between">
+          <div>
+            <div class="w-12 h-12 rounded-xl bg-brand-900 text-brand-accent flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+              <i data-lucide="wallet-cards" class="w-6 h-6"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-brand-900 mb-2">Aporte de Capital & Investimentos</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4">
+              Transferência de capital para contas bancárias no exterior e custódias de corretoras internacionais.
+            </p>
+            <ul class="space-y-2 text-xs text-slate-500 mb-6">
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Contas de investimento nos EUA e Europa</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Aporte de capital estrangeiro (IED)</li>
+              <li class="flex items-center gap-2"><i data-lucide="check" class="w-3.5 h-3.5 text-emerald-600"></i> Assessoria no registro RDE-IED/Bacen</li>
+            </ul>
+          </div>
+          <a href="#contato" class="inline-flex items-center text-xs font-semibold text-brand-900 hover:text-brand-accent gap-1 mt-auto">
+            Falar com especialista em capitais <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Diferenciais / Compliance Section -->
+  <section id="diferenciais" class="py-20 bg-slate-900 text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      
+      <div class="text-center max-w-3xl mx-auto mb-16">
+        <span class="text-xs font-bold text-brand-accent uppercase tracking-widest">Por Que a VIPS Corretora</span>
+        <h2 class="font-display text-3xl sm:text-4xl font-bold text-white mt-2">
+          Padrões elevados de governança e confiança
+        </h2>
+        <p class="text-slate-400 mt-4 text-sm sm:text-base">
+          Nossa operação segue os mais rigorosos protocolos de conformidade fiscal e monetária nacional e internacional.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        
+        <div class="bg-slate-800/60 border border-slate-700/80 p-8 rounded-2xl">
+          <div class="w-12 h-12 rounded-xl bg-brand-accent/20 text-brand-accent flex items-center justify-center mb-6">
+            <i data-lucide="shield" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-white">Compliance e PLD/CFT</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Estrutura voltada à Prevenção à Lavagem de Dinheiro e Financiamento ao Terrorismo, assegurando operações 100% lícitas e protegidas.
+          </p>
+        </div>
+
+        <div class="bg-slate-800/60 border border-slate-700/80 p-8 rounded-2xl">
+          <div class="w-12 h-12 rounded-xl bg-brand-accent/20 text-brand-accent flex items-center justify-center mb-6">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-white">Mesa Dedicada e Ágil</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Sem filas automáticas ou robôs genéricos. Nossos consultores entendem o seu cenário e executam a operação no momento de melhor cotação.
+          </p>
+        </div>
+
+        <div class="bg-slate-800/60 border border-slate-700/80 p-8 rounded-2xl">
+          <div class="w-12 h-12 rounded-xl bg-brand-accent/20 text-brand-accent flex items-center justify-center mb-6">
+            <i data-lucide="lock" class="w-6 h-6"></i>
+          </div>
+          <h3 class="font-display font-bold text-lg mb-2 text-white">Sigilo e Privacidade LGPD</h3>
+          <p class="text-slate-400 text-sm leading-relaxed">
+            Segurança bancária de dados com criptografia de ponta a ponta e respeito absoluto à confidencialidade das informações patrimoniais.
+          </p>
+        </div>
+
+      </div>
+
+      <!-- Trust Quote Banner -->
+      <div class="mt-16 bg-gradient-to-r from-brand-800 to-slate-800 p-8 rounded-2xl border border-slate-700 flex flex-col md:flex-row items-center justify-between gap-6">
+        <div class="space-y-1 text-center md:text-left">
+          <h4 class="font-display font-bold text-lg text-white">Precisa de cotação para volumes expressivos?</h4>
+          <p class="text-slate-400 text-xs sm:text-sm">Nossa mesa de câmbio corporativo oferece spreads diferenciados sob medida.</p>
+        </div>
+        <a href="#contato" class="px-6 py-3 bg-brand-accent hover:bg-brand-accentHover text-slate-950 font-bold rounded-xl text-sm transition-all whitespace-nowrap shadow-md">
+          Conversar com a Mesa
+        </a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Contato / Form Section -->
+  <section id="contato" class="py-20 bg-slate-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+        
+        <!-- Info Column -->
+        <div class="lg:col-span-5 space-y-6">
+          <span class="text-xs font-bold text-brand-accent uppercase tracking-widest">Canais de Atendimento</span>
+          <h2 class="font-display text-3xl font-bold text-brand-900">
+            Fale com nossos especialistas de câmbio
+          </h2>
+          <p class="text-slate-600 text-sm leading-relaxed">
+            Envie sua demanda para análise imediata. Nossa equipe atende no coração financeiro de São Paulo e está pronta para estruturar sua operação.
+          </p>
+
+          <div class="space-y-4 pt-4">
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-white border border-slate-200 rounded-xl text-brand-900 shadow-sm">
+                <i data-lucide="map-pin" class="w-5 h-5 text-brand-accent"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-semibold uppercase">Endereço da Sede</p>
+                <p class="text-sm font-semibold text-slate-800">Alameda Santos, 880 - Cerqueira César</p>
+                <p class="text-xs text-slate-500">São Paulo - SP, CEP: 01418-002, Brasil</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-white border border-slate-200 rounded-xl text-brand-900 shadow-sm">
+                <i data-lucide="phone-call" class="w-5 h-5 text-brand-accent"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-semibold uppercase">Telefone / Central</p>
+                <p class="text-sm font-semibold text-slate-800">(11) 3145-2000 / 0800 VIPS-CAMBIO</p>
+                <p class="text-xs text-slate-500">Mesa de Operações e Suporte PJ</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="p-3 bg-white border border-slate-200 rounded-xl text-brand-900 shadow-sm">
+                <i data-lucide="mail" class="w-5 h-5 text-brand-accent"></i>
+              </div>
+              <div>
+                <p class="text-xs text-slate-400 font-semibold uppercase">E-mail Institucional</p>
+                <p class="text-sm font-semibold text-slate-800">atendimento@vipscambio.com.br</p>
+                <p class="text-xs text-slate-500">Resposta em até 1 hora útil</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Column -->
+        <div class="lg:col-span-7">
+          <div class="bg-white p-8 sm:p-10 rounded-2xl shadow-xl border border-slate-200">
+            <h3 class="font-display font-bold text-xl text-slate-900 mb-2">Solicitar Contato ou Cotação</h3>
+            <p class="text-xs text-slate-500 mb-6">Preencha o formulário abaixo e receba atendimento personalizado de um corretor credenciado.</p>
+
+            <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Nome Completo</label>
+                  <input type="text" required placeholder="Seu nome" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">E-mail Corporativo ou Pessoal</label>
+                  <input type="email" required placeholder="seu@email.com" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Telefone / WhatsApp</label>
+                  <input type="tel" required placeholder="(11) 99999-9999" class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900">
+                </div>
+                <div>
+                  <label class="block text-xs font-semibold text-slate-700 mb-1">Perfil de Atendimento</label>
+                  <select class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900 text-slate-700">
+                    <option value="pj">Pessoa Jurídica (Empresa)</option>
+                    <option value="pf">Pessoa Física</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Serviço Desejado</label>
+                <select class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900 text-slate-700">
+                  <option value="comercial">Câmbio Comercial (Importação/Exportação)</option>
+                  <option value="remessa">Remessa Internacional</option>
+                  <option value="turismo">Câmbio Turismo (Moeda em Espécie)</option>
+                  <option value="hedge">Hedge Cambial / Derivativos</option>
+                  <option value="outro">Outras Consultorias Cambiais</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1">Mensagem ou Detalhes da Operação</label>
+                <textarea rows="3" placeholder="Informações adicionais, valores aproximados ou moeda de interesse..." class="w-full px-4 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-900"></textarea>
+              </div>
+
+              <div class="flex items-center gap-2 pt-1">
+                <input type="checkbox" id="privacyConsent" required class="rounded text-brand-900 focus:ring-brand-900">
+                <label for="privacyConsent" class="text-xs text-slate-500">
+                  Concordo com o tratamento de dados de acordo com a <button type="button" onclick="toggleModal('privacidade-modal')" class="text-brand-900 underline font-semibold">Política de Privacidade</button>.
+                </label>
+              </div>
+
+              <button type="submit" class="w-full bg-brand-900 hover:bg-brand-800 text-white font-semibold py-3 rounded-lg text-sm shadow-md transition-all">
+                Enviar Solicitação
+              </button>
+
+              <div id="formSuccessMessage" class="hidden p-3 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded-lg text-xs text-center font-medium mt-3">
+                Solicitação enviada com sucesso! Um especialista da VIPS Corretora entrará em contato em breve.
+              </div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal: Políticas e Privacidade -->
+  <div id="privacidade-modal" class="fixed inset-0 z-50 hidden bg-brand-900/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[85vh] overflow-y-auto p-6 sm:p-8 shadow-2xl relative">
+      <button onclick="toggleModal('privacidade-modal')" class="absolute top-6 right-6 text-slate-400 hover:text-slate-700">
+        <i data-lucide="x" class="w-6 h-6"></i>
+      </button>
+
+      <div class="flex items-center gap-2 text-brand-900 mb-4">
+        <i data-lucide="shield-check" class="w-7 h-7 text-brand-accent"></i>
+        <h3 class="font-display font-bold text-xl">Política de Privacidade & Proteção de Dados</h3>
+      </div>
+      
+      <div class="text-xs text-slate-500 mb-6 pb-2 border-b border-slate-100">
+        VIPS CORRETORA DE CÂMBIO S.A. | CNPJ: 17.772.370/0001-40
+      </div>
+
+      <div class="space-y-4 text-xs sm:text-sm text-slate-600 leading-relaxed">
+        <h4 class="font-bold text-slate-900 text-sm">1. Compromisso com a Segurança e LGPD</h4>
+        <p>
+          A <strong>VIPS CORRETORA DE CÂMBIO S.A.</strong> tem o compromisso de resguardar a privacidade e a segurança dos dados de todos os seus clientes, parceiros e usuários. Esta política atende integralmente à Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018 - LGPD) e às regulamentações do Banco Central do Brasil.
+        </p>
+
+        <h4 class="font-bold text-slate-900 text-sm">2. Coleta e Finalidade dos Dados</h4>
+        <p>
+          Para a efetivação de operações cambiais, exigência de órgãos reguladores e cumprimento de rotinas de PLD/CFT (Prevenção à Lavagem de Dinheiro), coletamos dados cadastrais, documentos de identificação, comprovantes fiscais e informações financeiras estritamente necessárias.
+        </p>
+
+        <h4 class="font-bold text-slate-900 text-sm">3. Sigilo Bancário</h4>
+        <p>
+          Todas as operações processadas pela corretora estão sob o abrigo da Lei Complementar nº 105/2001 (Sigilo Bancário). Nenhuma informação patrimonial ou financeira é comercializada ou compartilhada sem a devida base legal regulatória.
+        </p>
+
+        <h4 class="font-bold text-slate-900 text-sm">4. Segurança da Informação</h4>
+        <p>
+          Adotamos salvaguardas tecnológicas avançadas, criptografia em trânsito e em repouso, políticas de controle de acesso restrito e auditorias periódicas para impedir acessos não autorizados.
+        </p>
+
+        <h4 class="font-bold text-slate-900 text-sm">5. Contato do Encarregado de Dados (DPO)</h4>
+        <p>
+          Para exercer seus direitos de confirmação, acesso, correção ou eliminação de dados pessoais, contate nosso Encarregado através do e-mail: <strong class="text-brand-900">dpo@vipscambio.com.br</strong> ou pelo endereço Alameda Santos, 880, Cerqueira César, São Paulo/SP.
+        </p>
+      </div>
+
+      <div class="mt-8 pt-4 border-t border-slate-100 flex justify-end">
+        <button onclick="toggleModal('privacidade-modal')" class="px-5 py-2 bg-brand-900 text-white rounded-lg text-xs font-semibold hover:bg-brand-800">
+          Entendido e Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-brand-900 text-slate-300 border-t border-slate-800">
+    <!-- Top Footer -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10">
+        
+        <!-- Col 1: Institutional -->
+        <div class="lg:col-span-2 space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-brand-800 flex items-center justify-center text-white border border-brand-accent/30">
+              <span class="font-display font-extrabold text-lg text-brand-accent">V</span>
+            </div>
+            <div>
+              <span class="font-display font-extrabold text-lg text-white">VIPS CORRETORA</span>
+              <span class="block text-[10px] text-brand-accent uppercase tracking-wider font-semibold">DE CÂMBIO S.A.</span>
+            </div>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed max-w-sm">
+            Fundada em 19 de março de 2013, com mais de 13 anos de excelência, transparência e solidez no mercado de câmbio comercial e turismo.
+          </p>
+          <div class="pt-2 text-xs text-slate-300 space-y-1">
+            <p><strong class="text-white">Razão Social:</strong> VIPS CORRETORA DE CAMBIO SA</p>
+            <p><strong class="text-white">CNPJ:</strong> 17.772.370/0001-40</p>
+            <p><strong class="text-white">Situação Cadastral:</strong> <span class="text-emerald-400 font-semibold">ATIVA</span></p>
+          </div>
+        </div>
+
+        <!-- Col 2: Serviços -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-accent">Serviços</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#servicos" class="hover:text-white transition-colors">Câmbio Comercial</a></li>
+            <li><a href="#servicos" class="hover:text-white transition-colors">Remessas Internacionais</a></li>
+            <li><a href="#servicos" class="hover:text-white transition-colors">Câmbio Turismo</a></li>
+            <li><a href="#servicos" class="hover:text-white transition-colors">Hedge Cambial</a></li>
+            <li><a href="#servicos" class="hover:text-white transition-colors">Pagamentos no Exterior</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 3: Navegação -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-accent">Institucional</h4>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#quem-somos" class="hover:text-white transition-colors">Quem Somos</a></li>
+            <li><a href="#simulador" class="hover:text-white transition-colors">Simulador de Moedas</a></li>
+            <li><a href="#diferenciais" class="hover:text-white transition-colors">Segurança & Bacen</a></li>
+            <li><button onclick="toggleModal('privacidade-modal')" class="hover:text-white transition-colors text-left">Políticas e Privacidade</button></li>
+            <li><a href="#contato" class="hover:text-white transition-colors">Mesa de Operações</a></li>
+          </ul>
+        </div>
+
+        <!-- Col 4: Endereço & Localização -->
+        <div class="space-y-3">
+          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-accent">Localização</h4>
+          <div class="text-xs text-slate-400 space-y-1.5">
+            <p class="font-semibold text-slate-200">Alameda Santos, 880</p>
+            <p>Cerqueira César</p>
+            <p>SÃO PAULO - SP</p>
+            <p class="font-mono text-slate-300">01418-002</p>
+            <p class="text-brand-accent font-semibold">Brasil</p>
+          </div>
+          <div class="pt-2 text-[11px] text-slate-500">
+            Atendimento presencial com agendamento prévio.
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Regulatory Notice & Copyright -->
+    <div class="border-t border-slate-800 bg-brand-950 py-8 px-4 text-xs text-slate-400">
+      <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        <div>
+          <p class="font-medium text-slate-300">
+            © 2013 - <span id="currentYear"></span> VIPS CORRETORA DE CAMBIO S.A. | Todos os direitos reservados.
+          </p>
+          <p class="text-[11px] text-slate-400 mt-1">
+            CNPJ: 17.772.370/0001-40 • Alameda Santos, 880, Cerqueira César, São Paulo - SP, 01418-002 • Instituição autorizada a operar pelo Banco Central do Brasil.
+          </p>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+          <button onclick="toggleModal('privacidade-modal')" class="text-slate-400 hover:text-white underline">Políticas de Privacidade</button>
+          <span>•</span>
+          <span class="text-emerald-400 font-semibold flex items-center gap-1">
+            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Conforme Bacen
+          </span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script Logic -->
+  <script>
+    // Initialize Icons
+    lucide.createIcons();
+
+    // Set Dynamic Year
+    document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Modal Control
+    function toggleModal(id) {
+      const modal = document.getElementById(id);
+      if (modal) {
+        modal.classList.toggle('hidden');
+      }
     }
 
-    document.querySelectorAll("[data-wa-message]").forEach(function (button) {
-      button.href = whatsappLink(button.dataset.waMessage);
-      button.target = "_blank";
-      button.rel = "noopener noreferrer";
-    });
+    // Currency Simulator State & Functions
+    let currentCurrency = 'USD';
+    let currentRate = 5.65;
+    let operationType = 'comprar'; // 'comprar' or 'remessa'
+    const iofTax = 0.011; // 1.10%
 
-    document.querySelectorAll(".question").forEach(function (question) {
-      question.addEventListener("click", function () {
-        const answer = question.nextElementSibling;
-        const isOpen = !answer.hidden;
-        answer.hidden = isOpen;
-        question.querySelector("span").textContent = isOpen ? "+" : "−";
+    const inputForeignAmount = document.getElementById('inputForeignAmount');
+    const displayRate = document.getElementById('displayRate');
+    const displayIOF = document.getElementById('displayIOF');
+    const displayVET = document.getElementById('displayVET');
+    const displayTotalBRL = document.getElementById('displayTotalBRL');
+    const currSymbol = document.getElementById('currSymbol');
+
+    function setOpType(type) {
+      operationType = type;
+      const btnComprar = document.getElementById('btnComprar');
+      const btnRemessa = document.getElementById('btnRemessa');
+
+      if (type === 'comprar') {
+        btnComprar.className = "py-2 text-xs font-semibold rounded-lg bg-brand-900 text-white transition-all shadow-sm";
+        btnRemessa.className = "py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+      } else {
+        btnRemessa.className = "py-2 text-xs font-semibold rounded-lg bg-brand-900 text-white transition-all shadow-sm";
+        btnComprar.className = "py-2 text-xs font-semibold rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 transition-all";
+      }
+      updateCalculations();
+    }
+
+    function setCurrency(code, rate) {
+      currentCurrency = code;
+      currentRate = rate;
+
+      // Update Symbols
+      if (code === 'USD') currSymbol.textContent = '$';
+      else if (code === 'EUR') currSymbol.textContent = '€';
+      else if (code === 'GBP') currSymbol.textContent = '£';
+
+      // Update button styling
+      const buttons = document.querySelectorAll('.curr-btn');
+      buttons.forEach(btn => {
+        if (btn.textContent.includes(code)) {
+          btn.className = "curr-btn active-curr p-2.5 text-center border-2 border-brand-900 rounded-xl bg-brand-900/5 font-semibold text-sm text-brand-900 transition-all flex flex-col items-center";
+        } else {
+          btn.className = "curr-btn p-2.5 text-center border border-slate-200 rounded-xl bg-white font-semibold text-sm text-slate-700 hover:border-brand-900/40 transition-all flex flex-col items-center";
+        }
       });
-    });
 
-    document.getElementById("menuButton").addEventListener("click", function () {
-      document.getElementById("mainNav").classList.toggle("open");
-    });
+      updateCalculations();
+    }
 
-    document.querySelectorAll("#mainNav a").forEach(function (link) {
-      link.addEventListener("click", function () { document.getElementById("mainNav").classList.remove("open"); });
-    });
+    function formatBRL(val) {
+      return val.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
 
-    document.getElementById("contactForm").addEventListener("submit", function (event) {
-      event.preventDefault();
-      const data = new FormData(event.currentTarget);
-      const name = data.get("name");
-      const subject = data.get("subject");
-      const message = "Olá, sou " + name + ". Preciso de ajuda com " + subject + ". Gostaria de falar com a equipe de atendimento.";
-      window.open(whatsappLink(message), "_blank", "noopener,noreferrer");
-    });
+    function updateCalculations() {
+      const amount = parseFloat(inputForeignAmount.value) || 0;
+      const baseSubtotal = amount * currentRate;
+      const iofValue = baseSubtotal * iofTax;
+      const totalBRL = baseSubtotal + iofValue;
+      const vet = amount > 0 ? (totalBRL / amount) : currentRate * (1 + iofTax);
+
+      displayRate.textContent = `R$ ${currentRate.toFixed(4).replace('.', ',')}`;
+      displayIOF.textContent = formatBRL(iofValue);
+      displayVET.textContent = `R$ ${vet.toFixed(4).replace('.', ',')}`;
+      displayTotalBRL.textContent = formatBRL(totalBRL);
+    }
+
+    inputForeignAmount.addEventListener('input', updateCalculations);
+
+    // Initial calculation call
+    updateCalculations();
+
+    // Form Handling Simulation
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const successBox = document.getElementById('formSuccessMessage');
+      successBox.classList.remove('hidden');
+      e.target.reset();
+      setTimeout(() => {
+        successBox.classList.add('hidden');
+      }, 5000);
+    }
   </script>
 </body>
 </html>
